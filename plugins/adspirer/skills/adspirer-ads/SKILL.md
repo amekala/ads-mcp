@@ -777,11 +777,11 @@ Follow these rules EXACTLY when calling Adspirer tools to avoid validation error
 ### IDs Must Be Strings
 All IDs (campaign_id, ad_account_id, video_id, image_hash, ad_group_id, keyword_id, organization_id, creative_id) MUST be passed as quoted strings, never as bare integers.
 
-- ✅ `"existing_video_id": "1333064875515942"`
-- ❌ `"existing_video_id": 1333064875515942`
+- ✅ `"existing_video_id": "12345"`
+- ❌ `"existing_video_id": 12345`
 
 ### Never Modify IDs
-Copy IDs exactly as returned by list/discover tools. Do not round, truncate, or change any digits. If `list_campaigns` returns `campaign_id: "120240129373510507"`, use that exact value.
+Copy IDs exactly as returned by list/discover tools. Do not round, truncate, or change any digits. If `list_campaigns` returns `campaign_id: "12345"`, use that exact value.
 
 ### Always Call List/Discover Before Create/Update
 Many tools require IDs from prior tool calls:

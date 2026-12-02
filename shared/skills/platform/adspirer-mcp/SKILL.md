@@ -59,7 +59,7 @@ Returns every tool on that platform with its full parameter schema.
 {
   "action": "execute",
   "tool_name": "list_tiktok_campaigns",
-  "arguments": { "advertiser_id": "7012345678901234567" }
+  "arguments": { "advertiser_id": "12345" }
 }
 ```
 
