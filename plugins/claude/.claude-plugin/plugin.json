@@ -11,7 +11,7 @@
   "documentationUrl": "https://www.adspirer.com/docs/ai-clients/claude-code",
   "repository": "https://github.com/Adspirer/adspirer-claude-plugin",
   "license": "MIT",
-  "icon": "assets/icon.png",
+  "icon": ".claude-plugin/icon.png",
   "privacyPolicyUrl": "https://www.adspirer.com/privacy",
   "termsOfServiceUrl": "https://www.adspirer.com/terms",
   "keywords": [
