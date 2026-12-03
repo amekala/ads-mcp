@@ -76,7 +76,7 @@ shared/assets/icon.png|plugins/grok/assets/icon.png
 shared/assets/icon.png|plugins/hermes/assets/icon.png
 shared/assets/icon.png|plugins/codex/adspirer/assets/adspirer.png
 shared/assets/icon.png|plugins/adspirer/assets/adspirer.png
-shared/assets/icon-512.png|plugins/claude/assets/icon.png
+shared/assets/icon-512.png|plugins/claude/.claude-plugin/icon.png
 "
 
 # plugins/claude/ is the standalone Claude plugin package that Adspirer/adspirer-claude-plugin
@@ -87,8 +87,9 @@ shared/assets/icon-512.png|plugins/claude/assets/icon.png
 # Skipped skills: adspirer-get-started is the standalone "install me" skill for people who
 # don't have the plugin; its npx/curl install lines are what the check flags as
 # download-and-run, and inside the plugin it is redundant.
-# The hand-maintained files (.claude-plugin/, README.md, LICENSE, SECURITY.md) live in
-# plugins/claude/ directly and are never touched here.
+# The hand-maintained files (.claude-plugin/*.json, README.md, LICENSE, SECURITY.md) live in
+# plugins/claude/ directly and are never touched here. The icon is the one generated file in
+# .claude-plugin/ (ICON_COPIES above): the directory expects it at .claude-plugin/icon.png.
 CLAUDE_PLUGIN="$REPO_ROOT/plugins/claude"
 CLAUDE_PLUGIN_SKIP_SKILLS="adspirer-get-started"
 
