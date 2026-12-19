@@ -2,6 +2,13 @@
 
 All notable changes to this project will be documented in this file.
 
+## 1.2.0 - 2026-12-19
+
+- Report a problem or idea to Adspirer: two new free tools, `report_issue_to_adspirer` (file a
+  problem, feedback, or a proposal and get an `ADS-...` reference) and `my_adspirer_issues` (your
+  reports, their status, and notes from the Adspirer team). The skills say when to use them, which
+  fields to fill in, and to ask before filing.
+
 ## 1.1.0 - 2026-10-20
 
 - Built from ads-mcp (`plugins/hermes`) and synced to this repository automatically, so Hermes gets

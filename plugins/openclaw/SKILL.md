@@ -74,7 +74,8 @@ This skill is powered by the **Adspirer MCP server**, covering Google Ads, Meta 
 
 Only a few tools are callable by name: `start_here`, `search_tools`, `get_tool_schema`,
 `get_connections_status`, `get_usage_status`, `switch_primary_account`, `get_campaign_performance`
-(Google), `get_meta_campaign_performance`, `audit_conversion_tracking`, `echo_test`.
+(Google), `get_meta_campaign_performance`, `audit_conversion_tracking`, `echo_test`,
+`report_issue_to_adspirer`, `my_adspirer_issues`.
 
 **Every other tool named in this document sits behind a platform router** — `google_ads`,
 `meta_ads`, `linkedin_ads`, `tiktok_ads`, `amazon_ads`, `chatgpt_ads`. Call the router twice:
@@ -317,6 +318,26 @@ Set up automated monitoring and reporting.
 - `get_usage_status` — check tool call quota and subscription tier
 - `get_business_profile` / `infer_business_profile` / `save_business_profile` — manage business context
 
+### 7. Report a Problem or Idea to Adspirer
+
+Two free, top-level tools let the user reach the Adspirer team from the chat.
+
+- `report_issue_to_adspirer` — file a problem, feedback, or a proposal. Required: `kind`
+  (`problem`, `feedback`, or `proposal`), `title` (one line, up to 120 characters), `summary`.
+  Fill in every other field you can: `trying_to_do`, `what_happened`, `expected`, `steps`,
+  `error_text` (exact text), `tool_names`, `platform`, `chat_extract` (a short extract of the chat),
+  and `related_reference` (an earlier `ADS-...` reference if this repeats it). Text only, no files.
+  Returns a reference, `ADS-` followed by 26 characters; give it to the user.
+- `my_adspirer_issues` — with no arguments, the user's reports and their status (Received,
+  Investigating, Fix in progress, Planned, Fixed, or Closed). With `reference: "ADS-..."`, that
+  report's detail, status history, and notes from the Adspirer team.
+
+When to use them: a tool keeps failing or gives wrong results; the user wants a feature or has
+feedback; the user asks what happened to a report. After an error you cannot explain, **offer** to
+file a report, and file only after the user says yes. A related report from the same user is added
+to their earlier one. Never put passwords, API keys, 2FA codes, or card numbers in a report, and
+never promise a fix or a date. There are daily limits on how many reports an account can file.
+
 ---
 
 ## Safety Rules (Critical)
@@ -462,6 +483,7 @@ If **no tools work at all** — even `get_connections_status` or `echo_test` fai
 | No platform data | Connect ad platforms at https://adspirer.ai/connections |
 | Wrong account active | Use `switch_primary_account` to change |
 | Tool call quota exceeded | Call `get_usage_status` for the user's plan and remaining calls; show the error message, which carries their upgrade link |
+| An error you cannot explain, or one that keeps coming back | Offer to report it with `report_issue_to_adspirer`; file only after the user says yes, and give them the `ADS-...` reference |
 
 ---
 

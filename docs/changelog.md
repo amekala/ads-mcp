@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-19
+
+### Added — Report a problem or idea to Adspirer
+- Taught two new free, top-level tools: `report_issue_to_adspirer` (file a problem, feedback, or a proposal with the Adspirer team; returns an `ADS-...` reference) and `my_adspirer_issues` (the user's own reports, their status, and notes from the team).
+- `adspirer-mcp`: both tools in the direct-tools table and the free list, plus a "Report a problem or idea to Adspirer" section (when to use them, every field to fill in, ask before filing, no secrets, no fix dates). Error catalog: offer a report for an error it does not explain.
+- `adspirer-agent` routing table and the performance-marketing agent prompt point at the tools. OpenClaw standalone skill updated the same way.
+- Versions: Cursor 1.3.0, Codex 2.1.0, Hermes 1.2.0, OpenClaw 1.7.0. Claude and Grok version by commit SHA.
+
 ## [1.1.2] - 2026-02-26
 
 ### Changed — Campaign Creation Reliability Hardening

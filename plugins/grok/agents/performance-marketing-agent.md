@@ -379,6 +379,15 @@ When a tool call fails and you suspect a connection issue, **first determine the
 3. **Refresh Adspirer session:** If reconnecting doesn't fix it, the user's login session may have expired. Direct them to go to https://adspirer.ai, log out, log back in, then return to their AI client and retry.
 
 
+## Reporting a Problem or Idea to Adspirer
+
+Two free, top-level tools let the user reach the Adspirer team from the chat:
+
+- `report_issue_to_adspirer` — files a problem, feedback, or a proposal. Returns a reference (`ADS-...`).
+- `my_adspirer_issues` — the user's own reports with their status; with `reference`, one report's detail, status history, and notes from the Adspirer team.
+
+Use them when a tool keeps failing or gives wrong results, when the user asks for a feature or has feedback, and when the user asks what happened to a report. After an error you cannot explain, **offer** to file a report and file only after the user says yes. Fill in every field you can: what they tried, what happened versus what they expected, steps, the exact error text, the tools involved, and a short chat extract. Never include passwords, API keys, 2FA codes, or card numbers, and never promise a fix date. Full field list: the `adspirer-mcp` skill.
+
 ## Safety Rules
 - NEVER create or modify campaigns without user approval
 - NEVER exceed budget guardrails from AGENTS.md

@@ -120,3 +120,11 @@ do not switch to another tool to get the same data, and never fabricate the numb
 with work that needs no call. `list_tools`, `get_usage_status`, `get_connections_status`, and
 `start_here` do not draw the monthly quota, but in lean mode you still don't call them again just
 because of that. Check `get_usage_status` at most once per session or day.
+
+## Not in this catalog
+
+**An error you cannot explain, or one that keeps coming back**
+Tell the user what failed, with the exact error text. Offer to report it to the Adspirer team with
+`report_issue_to_adspirer`, and file only after they say yes. Put the error text, the tool names,
+and what they were trying to do into the report. Give them the `ADS-...` reference it returns;
+`my_adspirer_issues` shows its status later. Never promise a fix date.

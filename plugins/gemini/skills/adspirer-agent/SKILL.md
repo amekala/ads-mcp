@@ -93,6 +93,7 @@ recommendation.
 | What a competitor is running in public ads | `adspirer-competitors` |
 | Know what a plan costs, what's included, how Adspirer works | `adspirer-docs` |
 | Get started, or doesn't know what's possible | call `start_here` (free) |
+| Report a problem, ask for a feature, give feedback, or check on a report | `report_issue_to_adspirer` / `my_adspirer_issues` (free; see `adspirer-mcp`) |
 
 The workflow skills stay platform-agnostic. When one of them needs a platform's field rules, load
 that platform's skill.

@@ -206,6 +206,7 @@ recommendation.
 | What a competitor is running in public ads | `adspirer-competitors` |
 | Know what a plan costs, what's included, how Adspirer works | `adspirer-docs` |
 | Get started, a first run, or doesn't know what's possible | First run, above. Do not call `start_here` in lean mode |
+| Report a problem, ask for a feature, give feedback, or check on a report | `report_issue_to_adspirer` / `my_adspirer_issues` (see `adspirer-mcp`) |
 
 The workflow skills stay platform-agnostic. When one of them needs a platform's field rules, load
 that platform's skill.
