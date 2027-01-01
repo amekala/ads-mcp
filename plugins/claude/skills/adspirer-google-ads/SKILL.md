@@ -9,7 +9,9 @@ Everything on Google goes through the `google_ads` router. Follow `adspirer-mcp`
 two-step: `{"action": "list_tools"}` first, then `{"action": "execute", "tool_name": ..., "arguments": {...}}`.
 
 Account parameter: `customer_id`, as a **string**. Hyphens are stripped for you.
-Budgets are in **dollars** — `$50/day` is `50.0`.
+Budgets are in the **account's own currency** as a plain decimal — 50 a day is `50.0`; never
+cents, never converted to USD. A field whose name ends in `_micros` (some bid fields) takes
+micros, 1,000,000 per currency unit.
 
 ## Creating a campaign
 

@@ -88,9 +88,9 @@ Only a few tools are callable by name: `start_here`, `search_tools`, `get_tool_s
 Calling a routed tool by name returns "tool not found". `action: "execute"` without a `tool_name`
 is invalid — don't retry it, go back to `list_tools`.
 
-Budgets differ per platform: Google and ChatGPT Ads in dollars, **Meta in cents** (`$50/day` =
-`5000`), TikTok/LinkedIn/Amazon in the account's currency. Campaigns are created **paused** on every
-platform.
+Budgets on every platform are in the ad account's own currency as a plain number: 50 a day is
+`50`, **never cents, never multiplied by 100** (Meta included). Zero-decimal currencies such as JPY
+are sent as whole units. Campaigns are created **paused** on every platform.
 
 ### Setup (One-Time)
 

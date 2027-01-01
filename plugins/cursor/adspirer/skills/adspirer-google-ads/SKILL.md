@@ -11,7 +11,9 @@ which is direct. Follow `adspirer-mcp` for the two-step: `{"action": "list_tools
 and `get_tool_schema` when this skill or `adspirer-mcp` already names the tool and its parameters.
 
 Account parameter: `customer_id`, as a **string**. Hyphens are stripped for you.
-Budgets are in **dollars** — `$50/day` is `50.0`.
+Budgets are in the **account's own currency** as a plain decimal — 50 a day is `50.0`; never
+cents, never converted to USD. A field whose name ends in `_micros` (some bid fields) takes
+micros, 1,000,000 per currency unit.
 
 ## Creating a campaign
 

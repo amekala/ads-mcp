@@ -42,7 +42,8 @@ You sent cents where the tool expects the account's own currency as a decimal. `
 `lifetime_budget` take the plain currency amount: `$50/day` is `50`, `$20/day` is `20`. The tool
 converts to Meta's internal unit for you, so a value you meant as cents gets multiplied again —
 sending `2000` for an intended `$20/day` books **`$2,000/day`**. Send the currency amount, never
-cents, and never multiply by 100.
+cents, and never multiply by 100. Zero-decimal currencies such as JPY are sent as whole units too
+(`¥5,000/day` is `5000`).
 
 **TikTok: "Your budget setting must not be less than X"**
 Below TikTok's per-currency daily floor. USD 20, EUR 20, GBP 15, CAD 25, AUD 30, SGD 25, BRL 100,
