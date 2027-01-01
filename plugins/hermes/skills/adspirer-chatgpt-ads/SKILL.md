@@ -9,7 +9,8 @@ Ads that appear inside ChatGPT responses. Everything goes through the `chatgpt_a
 `adspirer-mcp` for the two-step.
 
 Account parameter: `account_id`, as a **string**. `list_chatgpt_accounts` enumerates them.
-Budgets are in **dollars** — `$50/day` is `50.0`.
+Budgets are in the **account's own currency** as a plain decimal — 50 a day is `50.0`; never
+cents. A field whose name ends in `_micros` takes micros, 1,000,000 per currency unit.
 
 ## Launching
 

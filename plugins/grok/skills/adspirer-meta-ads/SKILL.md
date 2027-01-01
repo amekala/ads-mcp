@@ -17,6 +17,9 @@ cents, and not converted to USD.** For `$50/day` send `50`. For `$20/day` send `
 Do **not** multiply by 100 or send cents. If you send `2000` meaning `$20`, you will book
 **`$2,000/day`** — a 100× overspend. Read the created campaign back to confirm the number.
 
+Zero-decimal currencies such as JPY or KRW are sent as whole units: for ¥5,000/day send `5000`.
+The tool applies Meta's own unit for each currency, so never multiply or divide by 100.
+
 ## Objectives
 
 Meta uses ODAX objectives. Use these names:

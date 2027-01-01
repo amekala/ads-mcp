@@ -111,6 +111,12 @@ cents, never multiplied by anything.** For a `$20/day` budget send `20`, not `20
 
 Never convert the user's currency to USD. Send the number in the account's own currency.
 
+Currencies with no decimal part (JPY, KRW, VND and the like) are sent as whole units: for
+¥5,000/day send `5000`. Never multiply or divide any currency by 100; the tools apply each
+platform's own unit for that currency. The one exception is a field whose name ends in
+`_micros` (some Google and ChatGPT Ads bid fields): it takes micros, 1,000,000 per currency
+unit, as its description says.
+
 ## Accounts
 
 One connected account is selected automatically. With two or more *active* accounts you must name
