@@ -76,7 +76,6 @@ shared/assets/icon.png|plugins/grok/assets/icon.png
 shared/assets/icon.png|plugins/hermes/assets/icon.png
 shared/assets/icon.png|plugins/codex/adspirer/assets/adspirer.png
 shared/assets/icon.png|plugins/adspirer/assets/adspirer.png
-shared/assets/icon-512.png|plugins/claude/.claude-plugin/icon.png
 "
 
 # plugins/claude/ is the standalone Claude plugin package that Adspirer/adspirer-claude-plugin
@@ -88,8 +87,10 @@ shared/assets/icon-512.png|plugins/claude/.claude-plugin/icon.png
 # don't have the plugin; its npx/curl install lines are what the check flags as
 # download-and-run, and inside the plugin it is redundant.
 # The hand-maintained files (.claude-plugin/*.json, README.md, LICENSE, SECURITY.md) live in
-# plugins/claude/ directly and are never touched here. The icon is the one generated file in
-# .claude-plugin/ (ICON_COPIES above): the directory expects it at .claude-plugin/icon.png.
+# plugins/claude/ directly and are never touched here. The Claude package ships NO image file:
+# the directory refuses an update whose images differ from the live version's (every sync from
+# 2026-12-03 to 2027-01-01 was refused for the bundled icon); the listing icon is uploaded in
+# the directory's submission portal instead.
 CLAUDE_PLUGIN="$REPO_ROOT/plugins/claude"
 CLAUDE_PLUGIN_SKIP_SKILLS="adspirer-get-started"
 
