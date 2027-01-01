@@ -438,13 +438,14 @@ if [ "$(jq -r '.name // empty' "$CLAUDE_MANIFEST" 2>/dev/null)" = "adspirer-adve
    && jq -e 'has("version") | not' "$CLAUDE_MANIFEST" >/dev/null 2>&1; then pass
 else fail "name must be 'adspirer-advertising-agent' and there must be no version field (docs/plugin-update-playbook.md §2)"; fi
 
-check "Claude package manifest has an icon that resolves and privacy, terms, and documentation URLs"
+check "Claude package ships no image or font file and no icon field; manifest has privacy, terms, and documentation URLs"
 icon="$(jq -r '.icon // empty' "$CLAUDE_MANIFEST" 2>/dev/null)"
+claude_images="$(find plugins/claude -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.gif' -o -iname '*.svg' -o -iname '*.webp' -o -iname '*.ico' -o -iname '*.woff' -o -iname '*.woff2' -o -iname '*.ttf' -o -iname '*.otf' \) | head -1)"
 privacy="$(jq -r '.privacyPolicyUrl // empty' "$CLAUDE_MANIFEST" 2>/dev/null)"
 terms="$(jq -r '.termsOfServiceUrl // empty' "$CLAUDE_MANIFEST" 2>/dev/null)"
 docs="$(jq -r '.documentationUrl // empty' "$CLAUDE_MANIFEST" 2>/dev/null)"
-if [ -n "$icon" ] && [ -f "plugins/claude/$icon" ] && [ -n "$privacy" ] && [ -n "$terms" ] && [ -n "$docs" ]; then pass
-else fail "icon='$icon' privacyPolicyUrl='$privacy' termsOfServiceUrl='$terms' documentationUrl='$docs'"; fi
+if [ -z "$icon" ] && [ -z "$claude_images" ] && [ -n "$privacy" ] && [ -n "$terms" ] && [ -n "$docs" ]; then pass
+else fail "icon='$icon' image='$claude_images' privacyPolicyUrl='$privacy' termsOfServiceUrl='$terms' documentationUrl='$docs'"; fi
 
 check "Claude package .mcp.json points at the production MCP endpoint"
 if [ "$(jq -r '.mcpServers.adspirer.url // empty' plugins/claude/.mcp.json 2>/dev/null)" = "https://mcp.adspirer.com/mcp" ]; then pass
